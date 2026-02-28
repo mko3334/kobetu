@@ -1,0 +1,531 @@
+/* GrowthTimeline.module.css */
+.container {
+    padding: 24px;
+    background: var(--bg);
+    min-height: 100vh;
+}
+
+.header {
+    margin-bottom: 32px;
+}
+
+.title {
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: var(--text);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.description {
+    font-size: 0.95rem;
+    color: var(--text-muted);
+}
+
+.demoBadge {
+    font-size: 0.75rem;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+    margin-left: 8px;
+}
+
+/* ── サマリーセクション ── */
+.summarySection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.summaryCard {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+}
+
+.summaryCard::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 6px;
+    height: 100%;
+}
+
+.cardGreen::before {
+    background: #10b981;
+}
+
+.cardBlue::before {
+    background: #3b82f6;
+}
+
+.summaryHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.summaryTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.summaryValue {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--text);
+    line-height: 1;
+}
+
+.summaryUnit {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-left: 4px;
+}
+
+.summaryDesc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+/* ── 進捗グラフセクション ── */
+.chartSection {
+    margin-bottom: 48px;
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    border: 1px solid var(--border);
+}
+
+.chartGrid {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-top: 20px;
+}
+
+.chartRow {
+    display: grid;
+    grid-template-columns: 100px 1fr 40px;
+    align-items: center;
+    gap: 16px;
+}
+
+.chartLabel {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-muted);
+}
+
+.progressBarBg {
+    height: 12px;
+    background: #f1f5f9;
+    border-radius: 6px;
+    overflow: hidden;
+    position: relative;
+}
+
+.progressBarFill {
+    height: 100%;
+    border-radius: 6px;
+    transition: width 1s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.chartValue {
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: var(--text);
+    text-align: right;
+}
+
+/* ドメイン別カラー */
+.bgLearning {
+    background: #3b82f6;
+}
+
+.bgPhysical {
+    background: #10b981;
+}
+
+.bgLife {
+    background: #f59e0b;
+}
+
+.bgSocial {
+    background: #ec4899;
+}
+
+.bgArt {
+    background: #8b5cf6;
+}
+
+.bgOther {
+    background: #94a3b8;
+}
+
+/* ── 将来の可能性（サジェスト） ── */
+.careerSection {
+    margin-bottom: 48px;
+    background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid var(--border);
+}
+
+.careerHeader {
+    margin-bottom: 24px;
+}
+
+.insightText {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text);
+    background: white;
+    padding: 20px;
+    border-radius: 16px;
+    margin-bottom: 24px;
+    border-left: 4px solid var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.careerGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+.careerCard {
+    background: white;
+    border-radius: 20px;
+    padding: 24px;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    transition: transform 0.2s;
+}
+
+.careerCard:hover {
+    transform: translateY(-4px);
+}
+
+.careerIcon {
+    font-size: 2.5rem;
+}
+
+.careerArea {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.careerReason {
+    font-size: 0.9rem;
+    line-height: 1.5;
+    color: var(--text-muted);
+}
+
+.analyzeButton {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+}
+
+.analyzeButton:hover {
+    opacity: 0.9;
+    transform: scale(1.02);
+}
+
+.analyzeButton:disabled {
+    background: #cbd5e1;
+    cursor: not-allowed;
+}
+
+/* ── 成長ボード（バッジ） ── */
+.boardSection {
+    margin-bottom: 48px;
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.sectionTitle {
+    font-size: 1.2rem;
+    font-weight: 800;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.filterTabs {
+    display: flex;
+    gap: 8px;
+    background: rgba(0, 0, 0, 0.05);
+    padding: 4px;
+    border-radius: 12px;
+}
+
+.filterTab {
+    padding: 6px 16px;
+    border: none;
+    background: transparent;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: var(--text-muted);
+}
+
+.filterTabActive {
+    background: white;
+    color: var(--primary);
+    box-shadow: var(--shadow-sm);
+}
+
+.badgeGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 20px;
+}
+
+.badgeCard {
+    background: white;
+    border-radius: 20px;
+    padding: 24px 16px;
+    text-align: center;
+    border: 2px solid transparent;
+    box-shadow: var(--shadow-sm);
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.badgeCard:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-lg);
+}
+
+.badgeLabel {
+    position: absolute;
+    top: -12px;
+    background: var(--text);
+    color: white;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 2px 10px;
+    border-radius: 10px;
+    letter-spacing: 0.05em;
+}
+
+.badgeEmoji {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.1));
+}
+
+.badgeText {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+    word-break: break-all;
+}
+
+.badgeDate {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* カテゴリ別ボディーカラー */
+.badgeCanDo {
+    border-color: #86efac;
+    background: #f0fdf4;
+}
+
+.badgeLikes {
+    border-color: #fda4af;
+    background: #fef2f2;
+}
+
+.badgeDislikes {
+    border-color: #ebb4f5;
+    background: #fdf4ff;
+}
+
+.badgeChallenging {
+    border-color: #8cd2d7;
+    background: #f0f9f9;
+}
+
+/* ── 詳細履歴（従来のタイムライン） ── */
+.detailsSection {
+    border-top: 2px dashed var(--border);
+    padding-top: 40px;
+}
+
+.detailsTitle {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 24px;
+}
+
+.timeline {
+    position: relative;
+    padding-left: 32px;
+}
+
+.timeline::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 11px;
+    width: 2px;
+    height: 100%;
+    background: var(--border);
+}
+
+.monthGroup {
+    margin-bottom: 40px;
+}
+
+.monthHeader {
+    position: relative;
+    margin-bottom: 20px;
+    margin-left: -32px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    z-index: 10;
+}
+
+.monthLabel {
+    background: var(--text);
+    color: white;
+    padding: 4px 16px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 700;
+}
+
+.entry {
+    position: relative;
+    margin-bottom: 24px;
+}
+
+.entryDot {
+    position: absolute;
+    left: -32px;
+    top: 4px;
+    width: 24px;
+    height: 24px;
+    background: var(--bg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 5;
+}
+
+.normalDot {
+    width: 10px;
+    height: 10px;
+    background: var(--border);
+    border-radius: 50%;
+}
+
+.milestoneDot {
+    font-size: 1.2rem;
+}
+
+.entryContent {
+    background: white;
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border);
+    box-shadow: var(--shadow-sm);
+}
+
+.entryDate {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.entryText {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    color: var(--text);
+    margin-bottom: 12px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 12px;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+.empty {
+    text-align: center;
+    padding: 60px 20px;
+    background: white;
+    border-radius: 24px;
+    border: 1px solid var(--border);
+}
+
+.emptyHint {
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    margin-top: 8px;
+}
+
+@media (max-width: 600px) {
+    .summarySection {
+        grid-template-columns: 1fr;
+    }
+
+    .sectionHeader {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 16px;
+    }
+}

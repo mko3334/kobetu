@@ -1,0 +1,646 @@
+/* MatrixView スタイル */
+.container {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+
+.demoBadge {
+    font-size: 0.75rem;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+/* ページヘッダー（タイトル＋児童選択） */
+.pageHeader {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.description {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.childSelect {
+    padding: 10px 36px 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.95rem;
+    font-family: inherit;
+    color: var(--text);
+    background: var(--surface);
+    cursor: pointer;
+    transition: border-color 0.2s;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2364748b' d='M6 8L1 3h10z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    min-width: 200px;
+    flex-shrink: 0;
+}
+
+.childSelect:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* コンテンツ全体 */
+.content {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* セクション共通 */
+.sectionTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* ── プロフィールセクション ── */
+.profileSection {
+    background: var(--surface-2, #f8fafc);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+}
+
+.profileGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-bottom: 14px;
+}
+
+.profileField {
+    border-radius: var(--radius-sm);
+    padding: 14px;
+    border: 2px solid;
+}
+
+.fieldPurple {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+}
+
+.fieldGreen {
+    background: #f0fdf4;
+    border-color: #86efac;
+}
+
+.fieldOrange {
+    background: #fff7ed;
+    border-color: #fdba74;
+}
+
+.profileLabel {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 8px;
+}
+
+/* ── ベン図（Venn Diagram）セクション ── */
+.vennWrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px 0;
+    min-height: 720px;
+}
+
+.vennContainer {
+    position: relative;
+    width: 600px;
+    height: 800px;
+    /* 全体を囲う高さを十分に取る */
+    margin: 0 auto;
+    max-width: 100%;
+}
+
+/* 独立した2つの円（上部） */
+.vennCircle.circleDislikes {
+    top: 0;
+    left: 30px;
+    /* 下の好き円より少し内側 */
+    width: 240px;
+    height: 240px;
+    background-color: rgba(235, 180, 245, 0.4);
+    mix-blend-mode: normal;
+    /* 紫系 */
+}
+
+.vennCircle.circleChallenging {
+    top: 0;
+    right: 30px;
+    /* 下のできる円より少し内側 */
+    width: 240px;
+    height: 240px;
+    background-color: rgba(140, 210, 215, 0.4);
+    mix-blend-mode: normal;
+    /* 青緑系 */
+}
+
+/* 3つの円のベース（好き・できる・ニーズ） */
+.vennCircle {
+    position: absolute;
+    width: 320px;
+    height: 320px;
+    border-radius: 50%;
+    /* mix-blend-modeを削除し、純粋なrgbaの重なりで表現 */
+    transition: all 0.3s ease;
+}
+
+/* 好き（左上・赤系） */
+.circleLikes {
+    top: 260px;
+    /* 上部円との間に20pxの隙間を作る */
+    left: 20px;
+    background: rgba(254, 163, 170, 0.7);
+    /* 薄い赤/ピンク */
+}
+
+/* できる（右上・緑系） */
+.circleCanDo {
+    top: 260px;
+    right: 20px;
+    background: rgba(181, 234, 146, 0.7);
+    /* 薄い緑 */
+}
+
+/* ニーズ（下・青系） */
+.circleNeeds {
+    top: 460px;
+    /* きれいなベン図になる下位置 */
+    left: 140px;
+    background: rgba(138, 203, 248, 0.7);
+    /* 薄い青 */
+}
+
+/* 円のラベル */
+.circleLabel {
+    position: absolute;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: #333;
+    pointer-events: none;
+    z-index: 25;
+}
+
+.clickable {
+    pointer-events: auto;
+    cursor: pointer;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    background: rgba(255, 255, 255, 0.4);
+    padding: 6px 14px;
+    border-radius: 20px;
+    backdrop-filter: blur(2px);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+}
+
+.clickable:hover {
+    transform: scale(1.15) translateY(-2px);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.labelLikes {
+    top: 340px;
+    left: 80px;
+}
+
+.labelCanDo {
+    top: 340px;
+    right: 80px;
+}
+
+.labelNeeds {
+    bottom: 90px;
+    left: 260px;
+}
+
+.labelDislikes {
+    top: 50px;
+    left: 100px;
+}
+
+.labelChallenging {
+    top: 50px;
+    right: 100px;
+}
+
+/* 各領域のデータ表示用ボックス（ドットを配置する親） */
+.vennRegion {
+    position: absolute;
+    /* 以前のようなflex等ではなく、子要素（ドット）の絶対配置の基準にする */
+    z-index: 10;
+}
+
+/* 領域ごとの基準位置とサイズ（この中でドットをランダム配置） */
+.regionDislikes {
+    top: 90px;
+    left: 60px;
+    width: 170px;
+    height: 120px;
+}
+
+.regionChallenging {
+    top: 90px;
+    right: 60px;
+    width: 170px;
+    height: 120px;
+}
+
+.regionLikesOnly {
+    top: 370px;
+    left: 40px;
+    width: 140px;
+    height: 120px;
+}
+
+.regionCanDoOnly {
+    top: 370px;
+    right: 40px;
+    width: 140px;
+    height: 120px;
+}
+
+.regionNeedsOnly {
+    top: 620px;
+    left: 220px;
+    width: 160px;
+    height: 120px;
+}
+
+.regionLikesCanDo {
+    top: 360px;
+    left: 240px;
+    width: 120px;
+    height: 70px;
+}
+
+.regionLikesNeeds {
+    top: 500px;
+    left: 150px;
+    width: 90px;
+    height: 70px;
+}
+
+.regionCanDoNeeds {
+    top: 500px;
+    right: 150px;
+    width: 90px;
+    height: 70px;
+}
+
+.regionAll {
+    top: 450px;
+    left: 260px;
+    width: 80px;
+    height: 60px;
+}
+
+/* ドットコンテナ（絶対配置） */
+.dotContainer {
+    position: absolute;
+    width: 16px;
+    height: 16px;
+    transform: translate(-50%, -50%);
+    /* 中心合わせ */
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* ドット本体 */
+.dot {
+    width: 12px;
+    height: 12px;
+    background-color: var(--primary, #6366f1);
+    /* 濃いめの色 */
+    border-radius: 50%;
+    border: 2px solid white;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), background-color 0.2s;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.dotContainer:hover .dot {
+    transform: translate(-50%, -50%) scale(1.5);
+    background-color: #4f46e5;
+    z-index: 30;
+}
+
+/* ツールチップ（ホバー時に表示） */
+.tooltip {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%) translateY(-8px);
+    background: rgba(30, 41, 59, 0.95);
+    color: white;
+    padding: 6px 12px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.2s;
+    pointer-events: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    z-index: 40;
+}
+
+/* ツールチップの尻尾 */
+.tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: rgba(30, 41, 59, 0.95) transparent transparent transparent;
+}
+
+.dotContainer:hover .tooltip {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(-50%) translateY(-12px);
+}
+
+.tooltipTag {
+    display: block;
+    margin-bottom: 2px;
+}
+
+.tooltipCount {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 1px 6px;
+    border-radius: 10px;
+    font-size: 0.7rem;
+    margin-left: 6px;
+}
+
+/* 印刷用スタイル追加分 */
+@media print {
+    .vennCircle {
+        mix-blend-mode: normal;
+        border: 2px solid #333;
+        background: transparent !important;
+    }
+
+    .circleLikes {
+        border-color: #f87171;
+    }
+
+    .circleCanDo {
+        border-color: #4ade80;
+    }
+
+    .circleNeeds {
+        border-color: #60a5fa;
+    }
+
+    .dot {
+        background-color: #333 !important;
+        border-color: #333;
+    }
+
+    /* 印刷時はツールチップを強制表示するか隠すか悩ましいが、被って見えなくなるので隠す */
+    .tooltip {
+        display: none !important;
+    }
+}
+
+/* ---------------------------------
+ * ポップアップ（ぐんっと拡大されるビュー）
+ * --------------------------------- */
+.modalOverlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(4px);
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInModal 0.25s ease-out;
+}
+
+@keyframes fadeInModal {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.expandedView {
+    width: 90%;
+    max-width: 500px;
+    max-height: 80vh;
+    border-radius: var(--radius-xl, 24px);
+    padding: 32px 24px;
+    position: relative;
+    box-shadow: 0 24px 48px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    /* サクッと元の円から拡大するようなシームレスな動き */
+    animation: smoothExpand 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+@keyframes smoothExpand {
+    0% {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* 背景カラーリング（ベン図の色と同調） */
+.bglikes {
+    background: linear-gradient(135deg, #ffe4e6 0%, #fda4af 100%);
+}
+
+.bgcanDo {
+    background: linear-gradient(135deg, #dcfce7 0%, #86efac 100%);
+}
+
+.bgneeds {
+    background: linear-gradient(135deg, #e0f2fe 0%, #7dd3fc 100%);
+}
+
+.bgdislikes {
+    background: linear-gradient(135deg, #fdf4ff 0%, #ebb4f5 100%);
+}
+
+.bgchallenging {
+    background: linear-gradient(135deg, #f0f9f9 0%, #8cd2d7 100%);
+}
+
+.closeButton {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(255, 255, 255, 0.4);
+    color: #333;
+    font-size: 1.2rem;
+    font-weight: bold;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.closeButton:hover {
+    background: rgba(255, 255, 255, 0.8);
+    transform: scale(1.1);
+}
+
+.expandedTitle {
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.expandedList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    overflow-y: auto;
+    /* スクロールバー装飾 */
+    scrollbar-width: thin;
+    scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
+}
+
+.expandedListItem {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.55);
+    margin-bottom: 8px;
+    padding: 12px 16px;
+    border-radius: var(--radius);
+    border: 1px solid rgba(255, 255, 255, 0.6);
+    transition: background 0.2s, transform 0.2s;
+}
+
+.expandedListItem:hover {
+    background: rgba(255, 255, 255, 0.85);
+    transform: translateX(4px);
+}
+
+.expandedTagInfo {
+    display: flex;
+    align-items: center;
+    flex: 1;
+}
+
+.expandedTagActions {
+    display: flex;
+    gap: 8px;
+}
+
+.actionBtn {
+    background: rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 12px;
+    padding: 4px 8px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    color: #475569;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.actionBtn:hover {
+    background: #fff;
+    transform: translateY(-1px);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.expandedTagText {
+    font-size: 1rem;
+    font-weight: 600;
+    color: #334155;
+    flex: 1;
+}
+
+.expandedTagCount {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #fff;
+    background: #475569;
+    padding: 2px 8px;
+    border-radius: 12px;
+    margin-left: 12px;
+}
+
+.emptyList {
+    text-align: center;
+    padding: 30px;
+    color: #475569;
+    font-weight: 600;
+}

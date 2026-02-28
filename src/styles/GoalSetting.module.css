@@ -1,0 +1,528 @@
+/* 目標設定コンポーネント */
+.container {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.description {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.demoBadge {
+    font-size: 0.75rem;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.addButton {
+    padding: 8px 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    white-space: nowrap;
+}
+
+.addButton:hover {
+    background: #4f46e5;
+    transform: translateY(-1px);
+}
+
+/* 追加フォーム */
+.form {
+    background: var(--surface-2, #f8fafc);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    animation: slideDown 0.2s ease;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.formRow {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.formInput {
+    flex: 1;
+    padding: 10px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.9rem;
+    font-family: inherit;
+    color: var(--text);
+    background: white;
+    transition: border-color 0.2s;
+    min-width: 200px;
+}
+
+.formInput:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.formSelect {
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--text);
+    background: white;
+    cursor: pointer;
+}
+
+.formDate {
+    padding: 8px 12px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-family: inherit;
+    color: var(--text);
+    background: white;
+}
+
+.formSubmit {
+    padding: 8px 20px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.formSubmit:hover {
+    background: #4f46e5;
+}
+
+/* フィルタータブ */
+.filterTabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 16px;
+    padding: 4px;
+    background: var(--surface-2, #f1f5f9);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.filterTab {
+    flex: 1;
+    padding: 8px 12px;
+    border: none;
+    background: transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.82rem;
+    font-family: inherit;
+    font-weight: 600;
+    color: var(--text-muted);
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.filterTab:hover {
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.6);
+}
+
+.filterTabActive {
+    background: white;
+    color: var(--primary);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* 空状態 */
+.empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    background: var(--surface-2, #f8fafc);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+}
+
+.emptyHint {
+    font-size: 0.85rem;
+    margin-top: 6px;
+    opacity: 0.7;
+}
+
+/* 目標リスト */
+.goalList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.goalItem {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--surface-2, #f8fafc);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    transition: all 0.2s;
+}
+
+.goalItem:hover {
+    box-shadow: var(--shadow-sm);
+}
+
+.goalCompleted {
+    opacity: 0.65;
+    background: #f0fdf4;
+    border-color: #86efac;
+}
+
+.goalCompleted .goalText {
+    text-decoration: line-through;
+    color: var(--text-muted);
+}
+
+.checkButton {
+    flex-shrink: 0;
+    font-size: 1.3rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+    line-height: 1;
+    transition: transform 0.2s;
+}
+
+.checkButton:hover:not(:disabled) {
+    transform: scale(1.2);
+}
+
+.checkButton:disabled {
+    cursor: default;
+}
+
+.goalContent {
+    flex: 1;
+    min-width: 0;
+}
+
+.goalText {
+    display: block;
+    font-size: 0.92rem;
+    color: var(--text);
+    font-weight: 500;
+    line-height: 1.4;
+    margin-bottom: 4px;
+}
+
+.goalMeta {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.goalType {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.typeShort {
+    background: #dbeafe;
+    color: #1e40af;
+}
+
+.typeLong {
+    background: #fce7f3;
+    color: #9d174d;
+}
+
+/* 新しいカテゴリ（ニーズ・目標・課題）のバッジ */
+.bgTypeneeds {
+    background: #f3e8ff;
+    color: #6b21a8;
+}
+
+.bgTypegoal {
+    background: #dcfce7;
+    color: #166534;
+}
+
+.bgTypechallenge {
+    background: #ffedd5;
+    color: #9a3412;
+}
+
+/* -----------------------------
+ * AI提案タブ関連のスタイル
+ * ----------------------------- */
+.suggestArea {
+    animation: slideDown 0.3s ease;
+}
+
+.suggestActionButton {
+    margin-top: 16px;
+    padding: 10px 24px;
+    background: linear-gradient(135deg, #a855f7 0%, #ec4899 100%);
+    color: white;
+    border: none;
+    border-radius: var(--radius-lg);
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.3);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.suggestActionButton:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.4);
+}
+
+.suggestionsBox {
+    background: white;
+    border: 2px solid #fdf4ff;
+    border-radius: var(--radius-lg);
+    padding: 20px;
+    margin-top: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+}
+
+.suggestionsHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.suggestionsHeader h4 {
+    margin: 0;
+    color: var(--text);
+    font-weight: 700;
+}
+
+.actionButtonSecondary {
+    padding: 4px 12px;
+    font-size: 0.8rem;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.actionButtonSecondary:hover {
+    background: #e2e8f0;
+}
+
+.suggestionsDesc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    margin-bottom: 16px;
+}
+
+.suggestionsList {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.suggestionItem {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    transition: background 0.2s;
+}
+
+.suggestionItem:has(input:checked) {
+    background: #fdf4ff;
+    border-color: #f5d0fe;
+}
+
+.suggestionLabel {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    cursor: pointer;
+    font-size: 0.95rem;
+    color: var(--text);
+    line-height: 1.4;
+}
+
+.suggestionLabel input[type="checkbox"] {
+    margin-top: 3px;
+    width: 18px;
+    height: 18px;
+    cursor: pointer;
+    accent-color: #c026d3;
+}
+
+.suggestionsActions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    border-top: 1px solid var(--border);
+    padding-top: 16px;
+}
+
+.applyBtn {
+    padding: 8px 16px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-sm);
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.applyBtn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    background: #e2e8f0;
+    color: #94a3b8;
+    border-color: transparent;
+}
+
+.typeNeeds:not(:disabled) {
+    background: #f3e8ff;
+    color: #6b21a8;
+    border-color: #d8b4fe;
+}
+
+.typeNeeds:not(:disabled):hover {
+    background: #e9d5ff;
+}
+
+.typeGoal:not(:disabled) {
+    background: #dcfce7;
+    color: #166534;
+    border-color: #86efac;
+}
+
+.typeGoal:not(:disabled):hover {
+    background: #bbf7d0;
+}
+
+.typeChallenge:not(:disabled) {
+    background: #ffedd5;
+    color: #9a3412;
+    border-color: #fdba74;
+}
+
+.typeChallenge:not(:disabled):hover {
+    background: #fed7aa;
+}
+
+.goalMemo {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: #f1f5f9;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-weight: 500;
+}
+
+.goalDeadline {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+}
+
+.deleteButton {
+    flex-shrink: 0;
+    font-size: 1rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 4px;
+    opacity: 0.4;
+    transition: opacity 0.2s, transform 0.2s;
+}
+
+.deleteButton:hover {
+    opacity: 1;
+    transform: scale(1.15);
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+    .container {
+        padding: 16px;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .addButton {
+        width: 100%;
+        text-align: center;
+    }
+
+    .formRow {
+        flex-direction: column;
+    }
+
+    .formSelect,
+    .formDate {
+        width: 100%;
+    }
+}

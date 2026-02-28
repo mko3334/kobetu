@@ -1,0 +1,167 @@
+.masteryContainer {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    background: white;
+    border-radius: 24px;
+    padding: 32px;
+    border: 1px solid var(--border);
+    margin-bottom: 48px;
+}
+
+.section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.sectionTitle {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--primary);
+}
+
+.sectionHeader {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.progressBadge {
+    background: #f1f5f9;
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #475569;
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.percent {
+    font-size: 1.2rem;
+    color: var(--primary);
+    font-weight: 900;
+}
+
+.count {
+    font-size: 0.75rem;
+    color: #94a3b8;
+    font-weight: 600;
+}
+
+/* 50音表グリッド */
+.syllabaryGrid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+}
+
+.syllabaryRow {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.cell {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #64748b;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.cell:hover {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+}
+
+.cellMastered {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.3);
+    transform: scale(1.05);
+}
+
+.emptyCell {
+    width: 44px;
+    height: 44px;
+}
+
+/* 算数グリッド */
+.mathGrid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 16px;
+}
+
+.mathCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    background: #f8fafc;
+    border: 2px solid #e2e8f0;
+    border-radius: 20px;
+    gap: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.mathCard:hover {
+    background: #f1f5f9;
+    transform: translateY(-2px);
+}
+
+.mathCardMastered {
+    background: #ecfdf5;
+    border-color: #10b981;
+}
+
+.mathIcon {
+    font-size: 2rem;
+}
+
+.mathLabel {
+    font-size: 1rem;
+    font-weight: 800;
+    color: var(--text);
+}
+
+.checkIcon {
+    font-size: 1.2rem;
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+    .syllabaryGrid {
+        gap: 6px;
+    }
+
+    .cell {
+        width: 38px;
+        height: 38px;
+        font-size: 1rem;
+    }
+
+    .emptyCell {
+        width: 38px;
+        height: 38px;
+    }
+}

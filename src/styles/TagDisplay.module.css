@@ -1,0 +1,72 @@
+/* TagDisplay スタイル */
+.container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+}
+
+.categoryCard {
+    border: 1.5px solid;
+    border-radius: var(--radius);
+    padding: 14px;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.categoryCard:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.categoryHeader {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 10px;
+}
+
+.emoji {
+    font-size: 1.2rem;
+}
+
+.categoryLabel {
+    font-size: 0.85rem;
+    font-weight: 700;
+    flex: 1;
+}
+
+.count {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    background: rgba(0, 0, 0, 0.06);
+    padding: 2px 7px;
+    border-radius: 20px;
+}
+
+.tagList {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.tagItem {
+    display: flex;
+}
+
+.tag {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 0.82rem;
+    font-weight: 500;
+    border: 1px solid;
+    line-height: 1.4;
+    word-break: break-all;
+}
+
+.empty {
+    text-align: center;
+    color: var(--text-muted);
+    padding: 20px;
+    font-size: 0.9rem;
+}

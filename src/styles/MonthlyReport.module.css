@@ -1,0 +1,324 @@
+/* 月次レポート */
+.container {
+    background: var(--surface);
+    border-radius: var(--radius-lg);
+    padding: 28px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--border);
+}
+
+.header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+    padding-bottom: 16px;
+    border-bottom: 2px solid var(--border);
+    flex-wrap: wrap;
+}
+
+.title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 4px;
+}
+
+.description {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+}
+
+.demoBadge {
+    font-size: 0.75rem;
+    background: #fef3c7;
+    color: #92400e;
+    border: 1px solid #fde68a;
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.headerActions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.monthSelect {
+    padding: 8px 14px;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-family: inherit;
+    color: var(--text);
+    background: white;
+    cursor: pointer;
+}
+
+.printButton {
+    padding: 8px 18px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 0.88rem;
+    font-family: inherit;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+    white-space: nowrap;
+}
+
+.printButton:hover {
+    background: #4f46e5;
+    transform: translateY(-1px);
+}
+
+/* 空状態 */
+.empty {
+    text-align: center;
+    padding: 40px 20px;
+    color: var(--text-muted);
+    background: var(--surface-2, #f8fafc);
+    border-radius: var(--radius);
+    border: 1px dashed var(--border);
+}
+
+.emptyHint {
+    font-size: 0.85rem;
+    margin-top: 6px;
+    opacity: 0.7;
+}
+
+/* レポート本体 */
+.report {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* 印刷用ヘッダー（画面では非表示） */
+.printHeader {
+    display: none;
+}
+
+/* サマリーカード */
+.summaryCards {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+.summaryCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding: 16px 10px;
+    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.summaryNumber {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+    line-height: 1;
+}
+
+.summaryLabel {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
+}
+
+/* セクションタイトル */
+.sectionTitle {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+/* マトリクスグリッド */
+.matrixGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.matrixCell {
+    padding: 14px;
+    border-radius: var(--radius);
+    border: 1px solid var(--border);
+}
+
+.cellGreen {
+    background: #f0fdf4;
+    border-color: #86efac;
+}
+
+.cellPink {
+    background: #fef2f2;
+    border-color: #fca5a5;
+}
+
+.cellOrange {
+    background: #fff7ed;
+    border-color: #fdba74;
+}
+
+.cellPurple {
+    background: #f5f3ff;
+    border-color: #c4b5fd;
+}
+
+.cellTitle {
+    font-size: 0.88rem;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.cellEmpty {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-style: italic;
+}
+
+.cellList {
+    list-style: disc;
+    padding-left: 18px;
+    font-size: 0.85rem;
+    line-height: 1.7;
+    color: var(--text);
+}
+
+.cellCount {
+    font-size: 0.72rem;
+    color: var(--text-muted);
+    margin-left: 4px;
+}
+
+/* 目標セクション */
+.goalsSection {
+    /* wrapper */
+}
+
+.goalGroup {
+    margin-bottom: 16px;
+}
+
+.goalGroupTitle {
+    font-size: 0.88rem;
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: var(--text);
+}
+
+.goalItems {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding-left: 4px;
+}
+
+.goalDone {
+    font-size: 0.85rem;
+    color: #166534;
+    padding: 6px 12px;
+    background: #f0fdf4;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid #22c55e;
+}
+
+.goalActive {
+    font-size: 0.85rem;
+    color: #1e40af;
+    padding: 6px 12px;
+    background: #eff6ff;
+    border-radius: var(--radius-sm);
+    border-left: 3px solid #3b82f6;
+}
+
+/* レスポンシブ */
+@media (max-width: 600px) {
+    .container {
+        padding: 16px;
+    }
+
+    .summaryCards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .matrixGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .header {
+        flex-direction: column;
+    }
+
+    .headerActions {
+        width: 100%;
+    }
+
+    .monthSelect {
+        flex: 1;
+    }
+}
+
+/* 印刷用スタイル */
+@media print {
+    .screenOnly {
+        display: none !important;
+    }
+
+    .container {
+        box-shadow: none;
+        border: none;
+        padding: 0;
+    }
+
+    .printHeader {
+        display: block !important;
+        text-align: center;
+        margin-bottom: 20px;
+        padding-bottom: 12px;
+        border-bottom: 2px solid #333;
+    }
+
+    .printTitle {
+        font-size: 1.4rem;
+        font-weight: 800;
+        color: #111;
+    }
+
+    .printMeta {
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+        font-size: 0.9rem;
+        color: #555;
+        margin-top: 8px;
+    }
+
+    .report {
+        gap: 16px;
+    }
+
+    .summaryCard {
+        background: #f5f5f5 !important;
+        border: 1px solid #ccc;
+    }
+
+    .summaryNumber {
+        color: #333;
+    }
+}
